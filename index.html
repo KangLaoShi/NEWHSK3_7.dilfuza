@@ -15,6 +15,15 @@
   <!-- Babel CDN for in-browser JSX transformation -->
   <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
 
+  <!-- Configure Babel to strictly use classic React runtime -->
+  <script>
+    Babel.registerPreset('react-classic', {
+      presets: [
+        [Babel.availablePresets['react'], { runtime: 'classic' }]
+      ]
+    });
+  </script>
+
   <!-- Custom Tailwind Config and Styles -->
   <script>
     tailwind.config = {
@@ -47,7 +56,7 @@
 <body class="bg-slate-900 text-slate-100 font-sans selection:bg-indigo-500/50">
   <div id="root"></div>
 
-  <script type="text/babel">
+  <script type="text/babel" data-presets="react-classic,env">
     const { useState, useEffect, useMemo } = React;
 
     // --- DATA ---
